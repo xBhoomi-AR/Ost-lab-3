@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeetCode Submission Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">LeetCode Submission Tracker</p>
+          <h1>Track every problem, sharpen your edge.</h1>
+          <p>
+            Log your solves, review your progress, and keep your momentum alive with a beautifully organized dashboard.
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <div class="stat-pill">
+            <span id="totalCount">0</span>
+            <small>Total solved</small>
+          </div>
+          <div class="stat-grid">
+            <div>
+              <strong id="easyCount">0</strong>
+              <span>Easy</span>
+            </div>
+            <div>
+              <strong id="mediumCount">0</strong>
+              <span>Medium</span>
+            </div>
+            <div>
+              <strong id="hardCount">0</strong>
+              <span>Hard</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="controls">
+        <form id="submissionForm" class="panel form-panel">
+          <div class="panel-heading">
+            <h2>Add a submission</h2>
+            <p>Capture your latest achievement in seconds.</p>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              Problem title
+              <input id="title" type="text" placeholder="Two Sum" required />
+            </label>
+
+            <label>
+              Difficulty
+              <select id="difficulty" required>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </label>
+
+            <label>
+              Status
+              <select id="status" required>
+                <option value="Accepted">Accepted</option>
+                <option value="Attempted">Attempted</option>
+                <option value="Reviewing">Reviewing</option>
+              </select>
+            </label>
+
+            <label>
+              Date
+              <input id="date" type="date" required />
+            </label>
+          </div>
+
+          <button type="submit">Save submission</button>
+        </form>
+
+        <div class="panel filter-panel">
+          <div class="panel-heading">
+            <h2>Filter your list</h2>
+            <p>Find the problems that matter right now.</p>
+          </div>
+
+          <label>
+            Search
+            <input id="searchInput" type="text" placeholder="Search by title" />
+          </label>
+
+          <label>
+            Difficulty
+            <select id="filterDifficulty">
+              <option value="All">All</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </label>
+
+          <label>
+            Status
+            <select id="filterStatus">
+              <option value="All">All</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Attempted">Attempted</option>
+              <option value="Reviewing">Reviewing</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="panel-heading list-heading">
+          <div>
+            <h2>Recent submissions</h2>
+            <p id="resultsSummary">Showing all entries.</p>
+          </div>
+        </div>
+        <div id="submissionList" class="submission-list"></div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
